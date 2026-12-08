@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Inside IrelandsEye: blog page, desktop and mobile</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="031cc98e-6a2b-4edc-acb9-f90fe918944e" data-page="Main.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
 <script src="./vendor/react.js"></script>
 <script src="./vendor/react-dom.js"></script>
 <script src="./support.js"></script>
@@ -240,12 +242,12 @@ a{color:#000000}a:hover{color:#356E69}
   <section aria-labelledby="m-topics-h" style="background: #F1EBE1; padding: 40px 0 44px; display: flex; flex-direction: column; gap: 20px">
     <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 8px">
       <h2 id="m-topics-h" style="margin: 0; font-weight: 500; font-size: 22px; text-transform: uppercase; letter-spacing: 0.05em">Browse our topics</h2>
-      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A4A4A">Swipe to explore each subject.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A4A4A">Start with our key guide, or explore everything on each subject.</p>
     </div>
-    <div style="display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 4px; scroll-snap-type: x mandatory">
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 20px">
 
-      <div style="flex: 0 0 280px; scroll-snap-align: start; background: #FFFFFF; display: flex; flex-direction: column">
-        <a href="#m-latest" onClick="{{ goHeritage }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #D8CDBB; text-decoration: none; color: #FFFFFF">
+      <div style="background: #FFFFFF; display: flex; flex-direction: column">
+        <a href="#m-latest" onClick="{{ goHeritage }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #D8CDBB; text-decoration: none; color: #FFFFFF">
           <img src="./assets/a180817945251cc84ab22c61668b9aaa.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
           <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 18px 18px; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0)); display: flex; flex-direction: column; gap: 4px">
             <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em">6 stories</span>
@@ -263,8 +265,8 @@ a{color:#000000}a:hover{color:#356E69}
         </div>
       </div>
 
-      <div style="flex: 0 0 280px; scroll-snap-align: start; background: #FFFFFF; display: flex; flex-direction: column">
-        <a href="#m-latest" onClick="{{ goCare }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #B9C2B1; text-decoration: none; color: #FFFFFF">
+      <div style="background: #FFFFFF; display: flex; flex-direction: column">
+        <a href="#m-latest" onClick="{{ goCare }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #B9C2B1; text-decoration: none; color: #FFFFFF">
           <img src="./assets/b6ff438ce36bdb8bb85ed3cc321ddba6.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
           <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 18px 18px; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0)); display: flex; flex-direction: column; gap: 4px">
             <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em">2 stories · 2 care guides</span>
@@ -282,8 +284,8 @@ a{color:#000000}a:hover{color:#356E69}
         </div>
       </div>
 
-      <div style="flex: 0 0 280px; scroll-snap-align: start; background: #FFFFFF; display: flex; flex-direction: column">
-        <a href="#m-latest" onClick="{{ goStyle }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #D3C0BC; text-decoration: none; color: #FFFFFF">
+      <div style="background: #FFFFFF; display: flex; flex-direction: column">
+        <a href="#m-latest" onClick="{{ goStyle }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #D3C0BC; text-decoration: none; color: #FFFFFF">
           <img src="./assets/eb35a9708f101e12b1038d6beb231941.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
           <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 18px 18px; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0)); display: flex; flex-direction: column; gap: 4px">
             <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em">12 stories</span>
@@ -301,8 +303,8 @@ a{color:#000000}a:hover{color:#356E69}
         </div>
       </div>
 
-      <div style="flex: 0 0 280px; scroll-snap-align: start; background: #FFFFFF; display: flex; flex-direction: column">
-        <a href="#m-latest" onClick="{{ goScreen }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #C6B49A; text-decoration: none; color: #FFFFFF">
+      <div style="background: #FFFFFF; display: flex; flex-direction: column">
+        <a href="#m-latest" onClick="{{ goScreen }}" style="display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #C6B49A; text-decoration: none; color: #FFFFFF">
           <img src="./assets/f6c224786ae87ea2eae9890c2fde8e26.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
           <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 18px 18px; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0)); display: flex; flex-direction: column; gap: 4px">
             <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em">5 stories</span>
@@ -325,7 +327,7 @@ a{color:#000000}a:hover{color:#356E69}
 
   <section id="m-latest" aria-labelledby="m-latest-h" style="padding: 44px 0 52px; display: flex; flex-direction: column; gap: 20px">
     <h2 id="m-latest-h" style="margin: 0; padding: 0 20px; font-weight: 500; font-size: 22px; text-transform: uppercase; letter-spacing: 0.05em">Latest stories</h2>
-    <div role="group" aria-label="Filter stories by topic" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 4px">
+    <div role="group" aria-label="Filter stories by topic" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px">
       <sc-for list="{{ mchips }}" as="chip" hint-placeholder-count="6">
         <button type="button" onClick="{{ chip.pick }}" aria-pressed="{{ chip.pressed }}" style="{{ chip.style }}">{{ chip.label }}</button>
       </sc-for>
@@ -405,7 +407,7 @@ a{color:#000000}a:hover{color:#356E69}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"showFeatured":{"editor":"boolean","default":true,"section":"Topics"},"$preview":{"width":2022,"height":4560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"showFeatured":{"editor":"boolean","default":true,"section":"Topics"},"$preview":{"width":2022,"height":5300}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
