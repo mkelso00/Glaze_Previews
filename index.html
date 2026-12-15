@@ -36,13 +36,27 @@
     }
     h1 { font-size: 30px; margin: 0 0 8px; font-weight: 650; }
     .sub { color: var(--muted); margin: 0; font-size: 15px; }
+    .toolbar { display: flex; align-items: center; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+    .toolbar .lbl { color: var(--muted); font-size: 13px; margin-right: 4px; }
+    .sortbtn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      font: 600 12px/1 inherit; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .sortbtn:hover { border-color: #34506e; color: var(--text); }
+    .sortbtn.active { background: var(--accent); border-color: var(--accent); color: #0f1115; }
     .list {
-      margin-top: 18px;
+      margin-top: 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       background: var(--panel);
     }
+    .chead {
+      padding: 13px 18px 9px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+      background: #12151b; border-top: 1px solid var(--border);
+    }
+    .chead:first-child { border-top: 0; }
     .row {
       display: flex;
       align-items: center;
@@ -80,129 +94,226 @@
     <header>
       <p class="brand">Glaze Digital</p>
       <h1>Client Previews</h1>
-      <p class="sub">30 projects</p>
+      <p class="sub">54 projects</p>
     </header>
     <main>
-      <div class="list">
-      <a class="row" href="/warren-evans-blk-friday-v-3/">
+      <div class="toolbar"><span class="lbl">Sort</span><button class="sortbtn" data-mode="latest">Latest</button><button class="sortbtn" data-mode="az">A–Z</button><button class="sortbtn" data-mode="client">By client</button></div>
+      <div class="list" id="gz-list">
+      <a class="row" href="/coo-flows/" data-title="Coo Flows" data-client="Church of Oak" data-added="2026-12-15T14:59:43+01:00">
+        <span class="row-name">Coo Flows</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/hoof-harmony-lp/" data-title="Hoof Harmony Lp" data-client="Hoof Harmony Lp" data-added="2026-12-14T12:10:46+01:00">
+        <span class="row-name">Hoof Harmony Lp</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/ie-blog-v-3/" data-title="IE Blog V 3" data-client="Ireland's Eye" data-added="2026-12-10T14:33:58+01:00">
+        <span class="row-name">IE Blog V 3</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/ie-blog-v-2/" data-title="IE Blog V 2" data-client="Ireland's Eye" data-added="2026-12-07T14:14:59+01:00">
+        <span class="row-name">IE Blog V 2</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/we-search-tool-test/" data-title="We Search Tool Test" data-client="Warren Evans" data-added="2026-12-04T16:12:25+01:00">
+        <span class="row-name">We Search Tool Test</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/ds-prototype-3/" data-title="Ds Prototype 3" data-client="Door Store" data-added="2026-12-04T09:42:07+01:00">
+        <span class="row-name">Ds Prototype 3</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/ds-prototype-2/" data-title="Ds Prototype 2" data-client="Door Store" data-added="2026-12-03T09:43:18+01:00">
+        <span class="row-name">Ds Prototype 2</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/signsdiy-us-v-2/" data-title="Signsdiy Us V 2" data-client="Signs DIY" data-added="2026-11-30T10:08:22+01:00">
+        <span class="row-name">Signsdiy Us V 2</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/coo-batch/" data-title="Coo Batch" data-client="Church of Oak" data-added="2026-11-27T16:01:56+01:00">
+        <span class="row-name">Coo Batch</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/door-store-wall/" data-title="Door Store Wall" data-client="Door Store" data-added="2026-11-27T14:46:40+01:00">
+        <span class="row-name">Door Store Wall</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/ds-door-visualiser/" data-title="Ds Door Visualiser" data-client="Door Store" data-added="2026-11-25T15:26:51+01:00">
+        <span class="row-name">Ds Door Visualiser</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/ie-christmas-gift-box/" data-title="IE Christmas Gift BOX" data-client="Ireland's Eye" data-added="2026-11-25T11:51:54+01:00">
+        <span class="row-name">IE Christmas Gift BOX</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/f/we-2/" data-title="WE 2" data-client="Warren Evans" data-added="2026-11-24T16:05:58+01:00">
+        <span class="row-name">WE 2</span>
+        <span class="row-meta"><span class="badge">2 designs</span><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/we-1/" data-title="WE 1" data-client="Warren Evans" data-added="2026-11-24T16:03:16+01:00">
+        <span class="row-name">WE 1</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/f/signs-diy-us-launch-annotated-html/" data-title="Signs DIY US Launch Annotated Html" data-client="Signs DIY US Launch Annotated Html" data-added="2026-11-23T17:10:16+01:00">
+        <span class="row-name">Signs DIY US Launch Annotated Html</span>
+        <span class="row-meta"><span class="badge">7 designs</span><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/facts-page-concepts-all-in-one-html/" data-title="Facts Page Concepts – All in One Html" data-client="Facts Page Concepts – All in One Html" data-added="2026-11-20T10:00:08+01:00">
+        <span class="row-name">Facts Page Concepts – All in One Html</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/coc-sitemap/" data-title="COC Sitemap" data-client="Church of Oak" data-added="2026-11-17T10:14:09+01:00">
+        <span class="row-name">COC Sitemap</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/header-desktop-html/" data-title="Header – Desktop Html" data-client="Header – Desktop Html" data-added="2026-11-17T10:14:09+01:00">
+        <span class="row-name">Header – Desktop Html</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/k-and-t-desktop-and-mobile-html/" data-title="K &amp; T Desktop and Mobile Html" data-client="K &amp; T Desktop and Mobile Html" data-added="2026-11-17T10:14:09+01:00">
+        <span class="row-name">K &amp; T Desktop and Mobile Html</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/liberation-oil-subscription-concepts-with-feedback-html/" data-title="Liberation Oil Subscription Concepts with Feedback Html" data-client="Gloriah" data-added="2026-11-11T12:28:33+01:00">
+        <span class="row-name">Liberation Oil Subscription Concepts with Feedback Html</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/gloriah-liberation-oil-audit/" data-title="Gloriah Liberation Oil Audit" data-client="Gloriah" data-added="2026-11-06T14:19:24+01:00">
+        <span class="row-name">Gloriah Liberation Oil Audit</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/we-blk-v-4/" data-title="We BLK V 4" data-client="Warren Evans" data-added="2026-11-06T13:56:45+01:00">
+        <span class="row-name">We BLK V 4</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/f/blkbox-updated-pdp-below-fold/" data-title="Blkbox Updated PDP Below Fold" data-client="BLK BOX" data-added="2026-11-05T10:39:07+01:00">
+        <span class="row-name">Blkbox Updated PDP Below Fold</span>
+        <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/drink-homepage-collection-block/" data-title="Drink Homepage Collection Block" data-client="Drink Homepage Collection Block" data-added="2026-11-05T09:30:46+01:00">
+        <span class="row-name">Drink Homepage Collection Block</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/warren-evans-blk-friday-v-3/" data-title="Warren Evans — Black Friday V3" data-client="Warren Evans" data-added="2026-11-05T08:50:17+01:00">
         <span class="row-name">Warren Evans — Black Friday V3</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/we-black-friday-v-2/">
+      <a class="row" href="/we-black-friday-v-2/" data-title="Warren Evans — Black Friday V2" data-client="Warren Evans" data-added="2026-11-04T12:01:58+01:00">
         <span class="row-name">Warren Evans — Black Friday V2</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/bed-builder-v-2/">
+      <a class="row" href="/f/bed-builder-v-2/" data-title="Bed Builder V2" data-client="Warren Evans" data-added="2026-11-04T10:25:06+01:00">
         <span class="row-name">Bed Builder V2</span>
-        <span class="row-meta"><span class="chev">&rarr;</span></span>
+        <span class="row-meta"><span class="badge">11 designs</span><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/f/current-vs-proposed-one-board-for-preview-html/">
+      <a class="row" href="/f/current-vs-proposed-one-board-for-preview-html/" data-title="Current vs Proposed — One Board" data-client="Current vs Proposed — One Board" data-added="2026-11-03T13:31:33+01:00">
         <span class="row-name">Current vs Proposed — One Board</span>
         <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/f/improvments-to-pdp/">
+      <a class="row" href="/f/improvments-to-pdp/" data-title="PDP Improvements" data-client="PDP Improvements" data-added="2026-11-03T13:31:33+01:00">
         <span class="row-name">PDP Improvements</span>
         <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/warren-evans-black-friday-examples/">
+      <a class="row" href="/warren-evans-black-friday-examples/" data-title="Warren Evans — Black Friday Examples" data-client="Warren Evans" data-added="2026-11-03T13:14:46+01:00">
         <span class="row-name">Warren Evans — Black Friday Examples</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/we-blk-friday-homepage/">
+      <a class="row" href="/we-blk-friday-homepage/" data-title="Warren Evans — Black Friday Homepage" data-client="Warren Evans" data-added="2026-11-03T13:02:03+01:00">
         <span class="row-name">Warren Evans — Black Friday Homepage</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/kombucha-brand-landing-pages/">
+      <a class="row" href="/kombucha-brand-landing-pages/" data-title="Kombucha — Brand Landing Pages" data-client="Kombucha" data-added="2026-10-13T10:16:11+02:00">
         <span class="row-name">Kombucha — Brand Landing Pages</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/f/roadstone-shopify-order-builder/">
+      <a class="row" href="/f/roadstone-shopify-order-builder/" data-title="Roadstone — Order Builder" data-client="Roadstone" data-added="2026-10-08T13:17:10+02:00">
         <span class="row-name">Roadstone — Order Builder</span>
         <span class="row-meta"><span class="badge">2 designs</span><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/f/l-and-l-xmaspage/">
+      <a class="row" href="/f/l-and-l-xmaspage/" data-title="L&amp;L — Christmas Page" data-client="L&amp;L — Christmas Page" data-added="2026-10-07T16:34:29+02:00">
         <span class="row-name">L&amp;L — Christmas Page</span>
         <span class="row-meta"><span class="badge">2 designs</span><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/f/ieknnit-pdp-design/">
+      <a class="row" href="/f/ieknnit-pdp-design/" data-title="Ieknnit — PDP Design" data-client="Ieknnit" data-added="2026-10-07T14:32:14+02:00">
         <span class="row-name">Ieknnit — PDP Design</span>
         <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/charitie-marketplace/">
+      <a class="row" href="/charitie-marketplace/" data-title="Charitie — Marketplace" data-client="Charitie" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Charitie — Marketplace</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/f/warren-evans-upsell-idea/">
-        <span class="row-name">Warren Evans — Upsell Idea</span>
-        <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
-      </a>
-      <a class="row" href="/dougies-goodies-packing-slip/">
-        <span class="row-name">Dougies Goodies — Packing Slip</span>
-        <span class="row-meta"><span class="chev">&rarr;</span></span>
-      </a>
-      <a class="row" href="/kombucha-keyword-rich-lp/">
-        <span class="row-name">Kombucha — Keyword-Rich LP</span>
-        <span class="row-meta"><span class="chev">&rarr;</span></span>
-      </a>
-      <a class="row" href="/f/p2s-design/">
-        <span class="row-name">Power to Switch — Design</span>
-        <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
-      </a>
-      <a class="row" href="/blk-box-gym-designer/">
-        <span class="row-name">BLK BOX — Gym Designer</span>
-        <span class="row-meta"><span class="chev">&rarr;</span></span>
-      </a>
-      <a class="row" href="/drinkallabout-long-description-options/">
+      <a class="row" href="/drinkallabout-long-description-options/" data-title="Drinkallabout — Long Description Options" data-client="Drinkallabout" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Drinkallabout — Long Description Options</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/dumbell-selection/">
+      <a class="row" href="/dumbell-selection/" data-title="Dumbbell Selector" data-client="Dumbbell Selector" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Dumbbell Selector</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/skingredients-christmas-landing-page/">
+      <a class="row" href="/skingredients-christmas-landing-page/" data-title="Skingredients — Christmas Landing Page" data-client="Skingredients" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Skingredients — Christmas Landing Page</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/blk-box-product-rail/">
+      <a class="row" href="/blk-box-gym-designer/" data-title="BLK BOX — Gym Designer" data-client="BLK BOX" data-added="2026-10-05T14:56:52+00:00">
+        <span class="row-name">BLK BOX — Gym Designer</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/blk-box-product-rail/" data-title="BLK BOX — Product Rail" data-client="BLK BOX" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">BLK BOX — Product Rail</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/blk-box-updates/">
+      <a class="row" href="/blk-box-updates/" data-title="BLK BOX — Updates" data-client="BLK BOX" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">BLK BOX — Updates</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/blog-product-integration/">
+      <a class="row" href="/blog-product-integration/" data-title="BLK BOX — Blog Product Blocks" data-client="BLK BOX" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">BLK BOX — Blog Product Blocks</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/f/chamber-13-pdp/">
+      <a class="row" href="/f/chamber-13-pdp/" data-title="Chamber 13 — PDP" data-client="Chamber 13" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Chamber 13 — PDP</span>
         <span class="row-meta"><span class="badge">2 designs</span><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/drink-landing-page/">
+      <a class="row" href="/dougies-goodies-packing-slip/" data-title="Dougies Goodies — Packing Slip" data-client="Dougies Goodies" data-added="2026-10-05T14:56:52+00:00">
+        <span class="row-name">Dougies Goodies — Packing Slip</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/drink-landing-page/" data-title="Kombucha — Landing Page" data-client="Kombucha" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Kombucha — Landing Page</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/equi-landing-page/">
+      <a class="row" href="/equi-landing-page/" data-title="Equi — Landing Page" data-client="Equi" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Equi — Landing Page</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/highbury-vintners/">
+      <a class="row" href="/highbury-vintners/" data-title="Highbury Vintners" data-client="Highbury Vintners" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Highbury Vintners</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/house-of-joppa-audit/">
+      <a class="row" href="/house-of-joppa-audit/" data-title="House of Joppa — Audit" data-client="House of Joppa" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">House of Joppa — Audit</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/irelands-eye-passport/">
+      <a class="row" href="/irelands-eye-passport/" data-title="Ireland's Eye — Passport" data-client="Ireland's Eye" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Ireland's Eye — Passport</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
       </a>
-      <a class="row" href="/skin-nerd-calendar/">
+      <a class="row" href="/kombucha-keyword-rich-lp/" data-title="Kombucha — Keyword-Rich LP" data-client="Kombucha" data-added="2026-10-05T14:56:52+00:00">
+        <span class="row-name">Kombucha — Keyword-Rich LP</span>
+        <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/f/p2s-design/" data-title="Power to Switch — Design" data-client="Power to Switch" data-added="2026-10-05T14:56:52+00:00">
+        <span class="row-name">Power to Switch — Design</span>
+        <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/skin-nerd-calendar/" data-title="Skin Nerd — Advent Calendar" data-client="Skin Nerd" data-added="2026-10-05T14:56:52+00:00">
         <span class="row-name">Skin Nerd — Advent Calendar</span>
         <span class="row-meta"><span class="chev">&rarr;</span></span>
+      </a>
+      <a class="row" href="/f/warren-evans-upsell-idea/" data-title="Warren Evans — Upsell Idea" data-client="Warren Evans" data-added="2026-10-05T14:56:52+00:00">
+        <span class="row-name">Warren Evans — Upsell Idea</span>
+        <span class="row-meta"><span class="badge">3 designs</span><span class="chev">&rarr;</span></span>
       </a>
       </div>
     </main>
@@ -210,5 +321,56 @@
       Updated automatically on each push.
     </footer>
   </div>
+  <script>
+  (function () {
+    var list = document.getElementById("gz-list");
+    if (!list) return;
+    var rows = Array.prototype.slice.call(list.querySelectorAll(".row"));
+    function byTitle(a, b) {
+      return a.getAttribute("data-title").localeCompare(b.getAttribute("data-title"), undefined, { sensitivity: "base" });
+    }
+    function byDateDesc(a, b) {
+      var x = a.getAttribute("data-added"), y = b.getAttribute("data-added");
+      return x < y ? 1 : x > y ? -1 : 0;
+    }
+    function setActive(mode) {
+      document.querySelectorAll(".sortbtn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+      });
+    }
+    function apply(mode) {
+      list.querySelectorAll(".chead").forEach(function (h) { h.remove(); });
+      if (mode === "az") {
+        rows.slice().sort(byTitle).forEach(function (r) { list.appendChild(r); });
+      } else if (mode === "client") {
+        var groups = {};
+        rows.forEach(function (r) {
+          var c = r.getAttribute("data-client") || "Other";
+          (groups[c] = groups[c] || []).push(r);
+        });
+        Object.keys(groups).sort(function (a, b) {
+          return a.localeCompare(b, undefined, { sensitivity: "base" });
+        }).forEach(function (c) {
+          var h = document.createElement("div");
+          h.className = "chead";
+          h.textContent = c + (groups[c].length > 1 ? "  (" + groups[c].length + ")" : "");
+          list.appendChild(h);
+          groups[c].sort(byTitle).forEach(function (r) { list.appendChild(r); });
+        });
+      } else {
+        rows.slice().sort(byDateDesc).forEach(function (r) { list.appendChild(r); });
+        mode = "latest";
+      }
+      setActive(mode);
+      try { localStorage.setItem("gz_sort", mode); } catch (e) {}
+    }
+    document.querySelectorAll(".sortbtn").forEach(function (b) {
+      b.addEventListener("click", function () { apply(b.getAttribute("data-mode")); });
+    });
+    var init = "latest";
+    try { init = localStorage.getItem("gz_sort") || "latest"; } catch (e) {}
+    apply(init);
+  })();
+  </script>
 </body>
 </html>

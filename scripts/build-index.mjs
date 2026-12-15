@@ -269,11 +269,43 @@ function previousDates() {
 
 // ---- render --------------------------------------------------------------
 
+// Map a folder to a client for the "By client" grouping. Folder names imply the
+// client loosely, so match on keywords; unmatched folders stand on their own.
+// Override per folder with META_OVERRIDES[base] = { client: "..." }.
+const CLIENT_RULES = [
+  [/warren.?evans|(^|[-_])we[-_]|bed.?builder/i, "Warren Evans"],
+  [/blk.?box|blog-product-integration/i, "BLK BOX"],
+  [/kombucha|drink-landing/i, "Kombucha"],
+  [/p2s|power.?to.?switch/i, "Power to Switch"],
+  [/(^|[-_])coo($|[-_])|coc[-_]|church.?of.?oak/i, "Church of Oak"],
+  [/(^|[-_])ds($|[-_])|door.?store/i, "Door Store"],
+  [/(^|[-_])ie($|[-_])|irelands?.?eye/i, "Ireland's Eye"],
+  [/liberation.?oil|gloriah/i, "Gloriah"],
+  [/roadstone/i, "Roadstone"],
+  [/skingredients/i, "Skingredients"],
+  [/skin.?nerd/i, "Skin Nerd"],
+  [/highbury/i, "Highbury Vintners"],
+  [/equi/i, "Equi"],
+  [/chamber.?13/i, "Chamber 13"],
+  [/dougies/i, "Dougies Goodies"],
+  [/ieknnit/i, "Ieknnit"],
+  [/charitie/i, "Charitie"],
+  [/house.?of.?joppa/i, "House of Joppa"],
+  [/irelands?.?eye/i, "Ireland's Eye"],
+  [/drinkallabout/i, "Drinkallabout"],
+  [/signsdiy/i, "Signs DIY"],
+];
+function clientFor(base, title) {
+  const hay = `${base} ${title}`;
+  for (const [re, name] of CLIENT_RULES) if (re.test(hay)) return name;
+  return title; // no known client — the project is its own group
+}
+
 function renderRow(f) {
   const href = f.count === 1 ? `/${f.items[0].slug}/` : `/f/${f.fslug}/`;
   const meta =
     f.count > 1 ? `<span class="badge">${f.count} designs</span>` : "";
-  return `      <a class="row" href="${escapeHtml(href)}">
+  return `      <a class="row" href="${escapeHtml(href)}" data-title="${escapeHtml(f.ftitle)}" data-client="${escapeHtml(f.client || f.ftitle)}" data-added="${escapeHtml(f.added)}">
         <span class="row-name">${escapeHtml(f.ftitle)}</span>
         <span class="row-meta">${meta}<span class="chev">&rarr;</span></span>
       </a>`;
@@ -325,13 +357,27 @@ function renderPage(folders) {
     }
     h1 { font-size: 30px; margin: 0 0 8px; font-weight: 650; }
     .sub { color: var(--muted); margin: 0; font-size: 15px; }
+    .toolbar { display: flex; align-items: center; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+    .toolbar .lbl { color: var(--muted); font-size: 13px; margin-right: 4px; }
+    .sortbtn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      font: 600 12px/1 inherit; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .sortbtn:hover { border-color: #34506e; color: var(--text); }
+    .sortbtn.active { background: var(--accent); border-color: var(--accent); color: #0f1115; }
     .list {
-      margin-top: 18px;
+      margin-top: 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       background: var(--panel);
     }
+    .chead {
+      padding: 13px 18px 9px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+      background: #12151b; border-top: 1px solid var(--border);
+    }
+    .chead:first-child { border-top: 0; }
     .row {
       display: flex;
       align-items: center;
@@ -372,12 +418,63 @@ function renderPage(folders) {
       <p class="sub">${countLabel}</p>
     </header>
     <main>
-      ${count ? `<div class="list">\n${rows}\n      </div>` : empty}
+      ${count ? `<div class="toolbar"><span class="lbl">Sort</span><button class="sortbtn" data-mode="latest">Latest</button><button class="sortbtn" data-mode="az">A–Z</button><button class="sortbtn" data-mode="client">By client</button></div>\n      <div class="list" id="gz-list">\n${rows}\n      </div>` : empty}
     </main>
     <footer>
       Updated automatically on each push.
     </footer>
   </div>
+  <script>
+  (function () {
+    var list = document.getElementById("gz-list");
+    if (!list) return;
+    var rows = Array.prototype.slice.call(list.querySelectorAll(".row"));
+    function byTitle(a, b) {
+      return a.getAttribute("data-title").localeCompare(b.getAttribute("data-title"), undefined, { sensitivity: "base" });
+    }
+    function byDateDesc(a, b) {
+      var x = a.getAttribute("data-added"), y = b.getAttribute("data-added");
+      return x < y ? 1 : x > y ? -1 : 0;
+    }
+    function setActive(mode) {
+      document.querySelectorAll(".sortbtn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+      });
+    }
+    function apply(mode) {
+      list.querySelectorAll(".chead").forEach(function (h) { h.remove(); });
+      if (mode === "az") {
+        rows.slice().sort(byTitle).forEach(function (r) { list.appendChild(r); });
+      } else if (mode === "client") {
+        var groups = {};
+        rows.forEach(function (r) {
+          var c = r.getAttribute("data-client") || "Other";
+          (groups[c] = groups[c] || []).push(r);
+        });
+        Object.keys(groups).sort(function (a, b) {
+          return a.localeCompare(b, undefined, { sensitivity: "base" });
+        }).forEach(function (c) {
+          var h = document.createElement("div");
+          h.className = "chead";
+          h.textContent = c + (groups[c].length > 1 ? "  (" + groups[c].length + ")" : "");
+          list.appendChild(h);
+          groups[c].sort(byTitle).forEach(function (r) { list.appendChild(r); });
+        });
+      } else {
+        rows.slice().sort(byDateDesc).forEach(function (r) { list.appendChild(r); });
+        mode = "latest";
+      }
+      setActive(mode);
+      try { localStorage.setItem("gz_sort", mode); } catch (e) {}
+    }
+    document.querySelectorAll(".sortbtn").forEach(function (b) {
+      b.addEventListener("click", function () { apply(b.getAttribute("data-mode")); });
+    });
+    var init = "latest";
+    try { init = localStorage.getItem("gz_sort") || "latest"; } catch (e) {}
+    apply(init);
+  })();
+  </script>
 </body>
 </html>
 `;
@@ -444,6 +541,7 @@ async function main() {
       groups.set(key, {
         ftitle: p.folderTitle || p.title,
         fslugBase: p.folderSlugBase || p.title,
+        base: p.base,
         items: [],
       });
     }
@@ -465,6 +563,7 @@ async function main() {
     folders.push({
       fslug,
       ftitle: g.ftitle,
+      client: (META_OVERRIDES[g.base] && META_OVERRIDES[g.base].client) || clientFor(g.base, g.ftitle),
       added,
       count: g.items.length,
       items: g.items.map((p) => ({
